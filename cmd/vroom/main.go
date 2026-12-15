@@ -142,6 +142,11 @@ func main() {
 		Environment:            env.config.Environment,
 		Release:                release,
 		BeforeSend: func(event *sentry.Event, hint *sentry.EventHint) *sentry.Event {
+			// Don't log internal net/http handler aborts.
+			// TODO(mjq): Remove after https://github.com/getsentry/sentry-go/pull/1600 is released.
+			if hint.RecoveredPanic == http.ErrAbortHandler {
+				return nil
+			}
 			code := gcerrors.Code(hint.OriginalError)
 			switch code {
 			// Ignore unknown or network errors as gcerrors returns a specific GCS error
