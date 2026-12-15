@@ -1,5 +1,35 @@
 # Changelog
 
+## 26.12.0
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump getsentry/craft from 3.14.1 to 3.17.0 by @dependabot in [#799](https://github.com/getsentry/vroom/pull/799)
+- Bump the codeql-action group with 3 updates by @dependabot in [#798](https://github.com/getsentry/vroom/pull/798)
+- Bump github.com/klauspost/compress from 1.18.7 to 1.20.2 by @dependabot in [#797](https://github.com/getsentry/vroom/pull/797)
+- Bump astral-sh/setup-uv from 10.4.0 to 10.4.2 by @dependabot in [#796](https://github.com/getsentry/vroom/pull/796)
+- Bump getsentry/craft from 3.13.0 to 3.14.1 by @dependabot in [#793](https://github.com/getsentry/vroom/pull/793)
+- Bump the codeql-action group across 1 directory with 3 updates by @dependabot in [#791](https://github.com/getsentry/vroom/pull/791)
+- Bump sentry-sdk to 3.0.0 by @cleptric with @claude in [#789](https://github.com/getsentry/vroom/pull/789)
+- Bump astral-sh/setup-uv from 10.3.3 to 10.4.0 by @dependabot in [#788](https://github.com/getsentry/vroom/pull/788)
+- Bump getsentry/craft from 3.12.0 to 3.13.0 by @dependabot in [#787](https://github.com/getsentry/vroom/pull/787)
+- Bump actions/create-github-app-token from 3.3.0 to 3.4.0 by @dependabot in [#786](https://github.com/getsentry/vroom/pull/786)
+- Bump the codeql-action group with 3 updates by @dependabot in [#785](https://github.com/getsentry/vroom/pull/785)
+- Bump actions/setup-go from 7.0.0 to 7.1.0 by @dependabot in [#782](https://github.com/getsentry/vroom/pull/782)
+- Bump go.opentelemetry.io/otel/sdk from 1.45.0 to 1.47.0 by @dependabot in [#778](https://github.com/getsentry/vroom/pull/778)
+- Bump getsentry/craft from 3.11.2 to 3.12.0 by @dependabot in [#780](https://github.com/getsentry/vroom/pull/780)
+
+#### Other
+
+- (dev) Replace pre-commit with prek by @joshuarli in [#784](https://github.com/getsentry/vroom/pull/784)
+- (gocd) Deploy s4s2 through ArgoCD only by @tnt-sentry in [#781](https://github.com/getsentry/vroom/pull/781)
+
+### Other
+
+- gocd: deploy vroom through argocd in every region by @tnt-sentry in [#792](https://github.com/getsentry/vroom/pull/792)
+
 ## 26.11.0
 
 ### Internal Changes 🔧
