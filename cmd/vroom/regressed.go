@@ -22,8 +22,7 @@ func (env *environment) postRegressed(w http.ResponseWriter, r *http.Request) {
 	emitted := []occurrence.RegressedFunction{}
 	occurrences := []*occurrence.Occurrence{}
 	for _, regressedFunction := range regressedFunctions {
-		s := sentry.StartSpan(ctx, "processing")
-		s.Description = "Generating occurrence for payload"
+		_, s := sentry.StartSpan(ctx, "Generating occurrence for payload", sentry.WithOpName("processing"))
 		occurrence, err := occurrence.ProcessRegressedFunction(ctx, env.storage, regressedFunction, readJobs)
 		s.Finish()
 		if err != nil {
@@ -36,7 +35,7 @@ func (env *environment) postRegressed(w http.ResponseWriter, r *http.Request) {
 		occurrences = append(occurrences, occurrence)
 	}
 
-	s := sentry.StartSpan(ctx, "json.marshal")
+	_, s := sentry.StartSpan(ctx, "json.marshal", sentry.WithOpName("json.marshal"))
 	data := struct {
 		Occurrences        int                            `json:"occurrences"`
 		Emitted            []occurrence.RegressedFunction `json:"emitted"`
@@ -56,8 +55,7 @@ func (env *environment) postRegressed(w http.ResponseWriter, r *http.Request) {
 }
 
 func decodeRegressedFunctionPayload(ctx context.Context, r *http.Request) ([]occurrence.RegressedFunction, error) {
-	s := sentry.StartSpan(ctx, "processing")
-	s.Description = "Decoding payload"
+	_, s := sentry.StartSpan(ctx, "Decoding payload", sentry.WithOpName("processing"))
 	defer s.Finish()
 
 	var regressedFunctions []occurrence.RegressedFunction

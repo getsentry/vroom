@@ -64,8 +64,7 @@ func (env *environment) postProfileFromChunkIDs(w http.ResponseWriter, r *http.R
 	scope.SetTag("project_id", rawProjectID)
 
 	var requestBody postProfileFromChunkIDsRequest
-	s := sentry.StartSpan(ctx, "processing")
-	s.Description = "Decoding data"
+	_, s := sentry.StartSpan(ctx, "Decoding data", sentry.WithOpName("processing"))
 	err = json.NewDecoder(r.Body).Decode(&requestBody)
 	s.Finish()
 	if err != nil {
@@ -76,8 +75,7 @@ func (env *environment) postProfileFromChunkIDs(w http.ResponseWriter, r *http.R
 	r.Body.Close()
 
 	scope.SetTag("num_chunks", fmt.Sprintf("%d", len(requestBody.ChunkIDs)))
-	s = sentry.StartSpan(ctx, "chunks.read")
-	s.Description = "Read profile chunks from GCS"
+	_, s = sentry.StartSpan(ctx, "Read profile chunks from GCS", sentry.WithOpName("chunks.read"))
 
 	results := make(chan storageutil.ReadJobResult, len(requestBody.ChunkIDs))
 	defer close(results)
@@ -140,8 +138,7 @@ func (env *environment) postProfileFromChunkIDs(w http.ResponseWriter, r *http.R
 		return
 	}
 
-	s = sentry.StartSpan(ctx, "chunks.merge")
-	s.Description = "Merge profile chunks into a single one"
+	_, s = sentry.StartSpan(ctx, "Merge profile chunks into a single one", sentry.WithOpName("chunks.merge"))
 	if len(chunks) == 0 {
 		w.WriteHeader(http.StatusBadRequest)
 		fmt.Fprint(w, "error: no chunks found to merge")
@@ -178,7 +175,7 @@ func (env *environment) postProfileFromChunkIDs(w http.ResponseWriter, r *http.R
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
-		s = sentry.StartSpan(ctx, "json.marshal")
+		_, s = sentry.StartSpan(ctx, "json.marshal", sentry.WithOpName("json.marshal"))
 		resp, err = json.Marshal(postProfileFromChunkIDsResponse{
 			Chunk:         mergedChunk,
 			DebugChunkIDs: chunkIDs,
@@ -209,7 +206,7 @@ func (env *environment) postProfileFromChunkIDs(w http.ResponseWriter, r *http.R
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
-		s = sentry.StartSpan(ctx, "json.marshal")
+		_, s = sentry.StartSpan(ctx, "json.marshal", sentry.WithOpName("json.marshal"))
 		resp, err = json.Marshal(postProfileFromChunkIDsResponse{
 			Chunk:         sp,
 			DebugChunkIDs: chunkIDs,
@@ -275,8 +272,7 @@ func (env *environment) getRawChunk(w http.ResponseWriter, r *http.Request) {
 
 	scope.SetTag("chunk_id", chunkID)
 
-	s := sentry.StartSpan(ctx, "chunk.read")
-	s.Description = "Read chunk from GCS"
+	_, s := sentry.StartSpan(ctx, "Read chunk from GCS", sentry.WithOpName("chunk.read"))
 
 	var c chunk.Chunk
 	err = storageutil.UnmarshalCompressed(
@@ -305,7 +301,7 @@ func (env *environment) getRawChunk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s = sentry.StartSpan(ctx, "json.marshal")
+	_, s = sentry.StartSpan(ctx, "json.marshal", sentry.WithOpName("json.marshal"))
 	defer s.Finish()
 	b, err := json.Marshal(c)
 	if err != nil {

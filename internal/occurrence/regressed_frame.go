@@ -92,8 +92,7 @@ func getPlatformAndFrame(
 		return platform, frame, err
 	}
 
-	s := sentry.StartSpan(ctx, "processing")
-	s.Description = "Searching for fingerprint"
+	_, s := sentry.StartSpan(ctx, "Searching for fingerprint", sentry.WithOpName("processing"))
 	defer s.Finish()
 
 	if result, ok := res.(profile.ReadJobResult); ok {
