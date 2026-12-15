@@ -170,8 +170,7 @@ func toSpeedscope(
 	maxSamples int,
 	projectID uint64,
 ) speedscope.Output {
-	s := sentry.StartSpan(ctx, "processing")
-	s.Description = "generating speedscope"
+	_, s := sentry.StartSpan(ctx, "generating speedscope", sentry.WithOpName("processing"))
 	defer s.Finish()
 
 	fd := &flamegraph{
@@ -372,7 +371,7 @@ func GetFlamegraphFromCandidates(
 	dispatchDone := make(chan struct{})
 
 	go func() {
-		dispatchSpan := sentry.StartSpan(ctx, "dispatch candidates")
+		dispatchCtx, dispatchSpan := sentry.StartSpan(ctx, "dispatch candidates", sentry.WithOpName("dispatch candidates"))
 		dispatchSpan.SetData("transaction_candidates", len(transactionProfileCandidates))
 		dispatchSpan.SetData("continuous_candidates", len(continuousProfileCandidates))
 		defer func() {
@@ -382,7 +381,7 @@ func GetFlamegraphFromCandidates(
 
 		for _, candidate := range transactionProfileCandidates {
 			jobs <- profile.CallTreesReadJob{
-				Ctx:            dispatchSpan.Context(),
+				Ctx:            dispatchCtx,
 				OrganizationID: organizationID,
 				ProjectID:      candidate.ProjectID,
 				ProfileID:      candidate.ProfileID,
@@ -393,7 +392,7 @@ func GetFlamegraphFromCandidates(
 
 		for _, candidate := range continuousProfileCandidates {
 			jobs <- chunk.CallTreesReadJob{
-				Ctx:            dispatchSpan.Context(),
+				Ctx:            dispatchCtx,
 				OrganizationID: organizationID,
 				ProjectID:      candidate.ProjectID,
 				ProfilerID:     candidate.ProfilerID,
@@ -410,7 +409,7 @@ func GetFlamegraphFromCandidates(
 
 	var flamegraphTree []*nodetree.Node
 
-	flamegraphSpan := sentry.StartSpan(ctx, "processing candidates")
+	flamegraphCtx, flamegraphSpan := sentry.StartSpan(ctx, "processing candidates", sentry.WithOpName("processing candidates"))
 
 	numCandidates := len(transactionProfileCandidates) + len(continuousProfileCandidates)
 	var processingErr error
@@ -441,8 +440,7 @@ func GetFlamegraphFromCandidates(
 		}
 
 		if result, ok := res.(profile.CallTreesReadJobResult); ok {
-			transactionProfileSpan := flamegraphSpan.StartChild("calltree")
-			transactionProfileSpan.Description = "transaction profile"
+			_, transactionProfileSpan := sentry.StartSpan(flamegraphCtx, "transaction profile", sentry.WithOpName("calltree"))
 
 			start, end := result.Profile.StartAndEndEpoch()
 			example := examples.NewExampleFromProfileID(
@@ -465,8 +463,7 @@ func GetFlamegraphFromCandidates(
 
 			transactionProfileSpan.Finish()
 		} else if result, ok := res.(chunk.CallTreesReadJobResult); ok {
-			chunkProfileSpan := flamegraphSpan.StartChild("calltree")
-			chunkProfileSpan.Description = "continuous profile"
+			_, chunkProfileSpan := sentry.StartSpan(flamegraphCtx, "continuous profile", sentry.WithOpName("calltree"))
 
 			for threadID, callTree := range result.CallTrees {
 				if result.Start > 0 && result.End > 0 {
@@ -510,10 +507,10 @@ func GetFlamegraphFromCandidates(
 		return speedscope.Output{}, processingErr
 	}
 
-	serializeSpan := sentry.StartSpan(ctx, "serialize")
+	serializeCtx, serializeSpan := sentry.StartSpan(ctx, "serialize", sentry.WithOpName("serialize"))
 	defer serializeSpan.Finish()
 
-	sp := toSpeedscope(serializeSpan.Context(), flamegraphTree, 1000, 0)
+	sp := toSpeedscope(serializeCtx, flamegraphTree, 1000, 0)
 	if ma != nil {
 		fm := ma.ToMetrics()
 		sp.Metrics = &fm

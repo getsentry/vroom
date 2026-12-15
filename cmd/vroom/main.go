@@ -59,7 +59,9 @@ func (e *environment) shutdown(ctx context.Context) {
 	if err != nil {
 		sentry.CaptureException(ctx, err)
 	}
-	sentry.Flush(5 * time.Second)
+	flushCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	sentry.Flush(flushCtx)
 }
 
 func (e *environment) newRouter() (*httprouter.Router, error) {
@@ -135,14 +137,12 @@ func main() {
 
 	err = sentry.Init(sentry.ClientOptions{
 		Dsn:                    env.config.SentryDSN,
-		EnableTracing:          true,
-		TracesSampleRate:       1.0,
+		TracesSampleRate:       new(1.0),
 		TraceIgnoreStatusCodes: [][]int{},
 		Environment:            env.config.Environment,
 		Release:                release,
-		BeforeSendTransaction:  httputil.SetHTTPStatusCodeTag,
 		BeforeSend: func(event *sentry.Event, hint *sentry.EventHint) *sentry.Event {
-			code := gcerrors.Code(hint.OriginalException)
+			code := gcerrors.Code(hint.OriginalError)
 			switch code {
 			// Ignore unknown or network errors as gcerrors returns a specific GCS error
 			// in case we have generic network errors, even if it didn't come from the gocloud

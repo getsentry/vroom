@@ -41,8 +41,7 @@ func (env *environment) postFlamegraph(w http.ResponseWriter, r *http.Request) {
 	scope.SetTag("organization_id", rawOrganizationID)
 
 	var body postFlamegraphBody
-	s := sentry.StartSpan(ctx, "processing")
-	s.Description = "Decoding data"
+	_, s := sentry.StartSpan(ctx, "Decoding data", sentry.WithOpName("processing"))
 	err = json.NewDecoder(r.Body).Decode(&body)
 	s.Finish()
 	if err != nil {
@@ -51,7 +50,7 @@ func (env *environment) postFlamegraph(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s = sentry.StartSpan(downloadContext, "processing")
+	_, s = sentry.StartSpan(downloadContext, "processing", sentry.WithOpName("processing"))
 	var ma *metrics.Aggregator
 	if body.GenerateMetrics {
 		agg := metrics.NewAggregator(maxUniqueFunctionsPerProfile, 5, minDepth)
@@ -73,7 +72,7 @@ func (env *environment) postFlamegraph(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s = sentry.StartSpan(ctx, "json.marshal")
+	_, s = sentry.StartSpan(ctx, "json.marshal", sentry.WithOpName("json.marshal"))
 	defer s.Finish()
 	b, err := json.Marshal(speedscope)
 	if err != nil {

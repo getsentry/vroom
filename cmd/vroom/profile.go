@@ -54,8 +54,7 @@ func (env *environment) getRawProfile(w http.ResponseWriter, r *http.Request) {
 	}
 
 	scope.SetTag("profile_id", profileID)
-	s := sentry.StartSpan(ctx, "profile.read")
-	s.Description = "Read profile from GCS"
+	_, s := sentry.StartSpan(ctx, "Read profile from GCS", sentry.WithOpName("profile.read"))
 
 	var p profile.Profile
 	err = storageutil.UnmarshalCompressed(
@@ -84,7 +83,7 @@ func (env *environment) getRawProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s = sentry.StartSpan(ctx, "json.marshal")
+	_, s = sentry.StartSpan(ctx, "json.marshal", sentry.WithOpName("json.marshal"))
 	defer s.Finish()
 	b, err := json.Marshal(p)
 	if err != nil {
@@ -133,8 +132,7 @@ func (env *environment) getProfile(w http.ResponseWriter, r *http.Request) {
 	}
 
 	scope.SetTag("profile_id", profileID)
-	s := sentry.StartSpan(ctx, "profile.read")
-	s.Description = "Read profile from GCS"
+	_, s := sentry.StartSpan(ctx, "Read profile from GCS", sentry.WithOpName("profile.read"))
 
 	var p profile.Profile
 	err = storageutil.UnmarshalCompressed(
@@ -165,7 +163,7 @@ func (env *environment) getProfile(w http.ResponseWriter, r *http.Request) {
 
 	scope.SetTag("platform", string(p.Platform()))
 
-	s = sentry.StartSpan(ctx, "json.marshal")
+	_, s = sentry.StartSpan(ctx, "json.marshal", sentry.WithOpName("json.marshal"))
 	defer s.Finish()
 
 	var i interface{}
