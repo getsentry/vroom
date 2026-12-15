@@ -168,7 +168,7 @@ func main() {
 	server := http.Server{
 		Addr:              fmt.Sprintf(":%d", env.config.Port),
 		ReadHeaderTimeout: time.Second,
-		Handler:           sentryhttp.New(sentryhttp.Options{}).Handle(router),
+		Handler:           sentryhttp.New(sentryhttp.Options{Repanic: true}).Handle(router),
 	}
 
 	waitForShutdown := make(chan os.Signal)
