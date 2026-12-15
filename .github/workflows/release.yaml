@@ -37,3 +37,5 @@ jobs:
         with:
           version: ${{ github.event.inputs.version }}
           force: ${{ github.event.inputs.force }}
+          git_user_name: sentry-release-bot[bot]
+          git_user_email: 180476844+sentry-release-bot[bot]@users.noreply.github.com
