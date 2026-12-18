@@ -1,5 +1,27 @@
 # Changelog
 
+## 26.12.1
+
+### Bug Fixes 🐛
+
+- (http) Repanic on HTTP handler panics by @mjq in [#802](https://github.com/getsentry/vroom/pull/802)
+- (telemetry) Don't report ErrAbortHandler panics by @mjq in [#804](https://github.com/getsentry/vroom/pull/804)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump getsentry/craft from 3.17.0 to 3.18.1 by @dependabot in [#801](https://github.com/getsentry/vroom/pull/801)
+- Bump sentry-go to v1.0.0-beta.1 by @mjq with @sentry-junior in [#800](https://github.com/getsentry/vroom/pull/800)
+
+#### Other
+
+- (release) Commit release as sentry-release-bot by @mjq with @sentry-junior in [#803](https://github.com/getsentry/vroom/pull/803)
+
+### Other
+
+- deps: Bump sentry-go to v1.0.0-beta.2 by @mjq with @sentry-junior in [#806](https://github.com/getsentry/vroom/pull/806)
+
 ## 26.12.0
 
 ### Internal Changes 🔧
