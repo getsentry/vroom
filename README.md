@@ -32,6 +32,8 @@ All other development dependencies are installed with [devenv](https://github.co
 devenv sync
 ```
 
+`devservices` comes from [getsentry/setup](https://github.com/getsentry/setup)'s global tools. Without getsentry/setup, install it with `uv tool install devservices`. It starts vroom's dependencies from `devservices/config.yml`.
+
 ### Build development server
 
 ```sh
