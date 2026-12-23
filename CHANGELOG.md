@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.2
+
+### Internal Changes 🔧
+
+- (deps) Bump the codeql-action group with 3 updates by @dependabot in [#807](https://github.com/getsentry/vroom/pull/807)
+
 ## 26.12.1
 
 ### Bug Fixes 🐛
