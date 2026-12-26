@@ -87,3 +87,20 @@ jobs:
           go-version: stable
           cache: false
       - run: make test
+
+  # The one check that branch protection and GoCD wait on. It passes when every
+  # job in `needs` passed or was skipped, so neither has to name individual
+  # jobs or matrix legs. `needs` lists the upstream jobs too: when one of them
+  # fails, the jobs after it are skipped, not failed.
+  required-checks:
+    name: Required checks
+    needs: [lint, test-vroom]
+    # Run even when a dependency fails, which would otherwise skip this job.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - name: Check for failures
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
