@@ -8,7 +8,6 @@ version = "0.0.0"
 dev = [
     "devservices>=1.2.1",
     "prek>=0.5.10",
-    "sentry-devenv>=1.22.2",
 ]
 
 [tool.uv]

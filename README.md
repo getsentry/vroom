@@ -26,10 +26,11 @@ In order to develop for `vroom`, you will need:
 - the [latest stable release of Go](https://go.dev/doc/devel/release)
 - `make`
 
-All other development dependencies are installed with [devenv](https://github.com/getsentry/devenv/?tab=readme-ov-file#install):
+All other development dependencies are installed with [Homebrew](https://brew.sh) and [uv](https://docs.astral.sh/uv/):
 
 ```sh
-devenv sync
+brew bundle
+make setup
 ```
 
 ### Build development server
