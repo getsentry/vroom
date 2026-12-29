@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 resolution-markers = [
     "sys_platform == 'darwin' or sys_platform == 'linux'",
@@ -134,7 +134,6 @@ source = { virtual = "." }
 dev = [
     { name = "devservices" },
     { name = "prek" },
-    { name = "sentry-devenv" },
 ]
 
 [package.metadata]
@@ -143,5 +142,4 @@ dev = [
 dev = [
     { name = "devservices", specifier = ">=1.2.1" },
     { name = "prek", specifier = ">=0.5.10" },
-    { name = "sentry-devenv", specifier = ">=1.22.2" },
 ]

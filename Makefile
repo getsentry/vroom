@@ -1,4 +1,9 @@
-.PHONY: build run test issuedetection downloader python-stdlib gocd
+.PHONY: setup build run test issuedetection downloader python-stdlib gocd
+
+setup:
+	go install golang.org/x/tools/cmd/goimports@v0.36.0
+	uv sync --locked
+	uv run --locked prek install --prepare-hooks -f
 
 build:
 	./scripts/build.sh
