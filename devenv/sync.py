@@ -25,7 +25,7 @@ def main(context: dict[str, str]) -> int:
 
     print("syncing .venv ...")
     proc.run(
-        (f"{reporoot}/.devenv/bin/uv", "sync", "--frozen", "--quiet", "--active"),
+        (f"{reporoot}/.devenv/bin/uv", "sync", "--locked", "--quiet", "--active"),
     )
 
     print("installing prek hooks ...")
